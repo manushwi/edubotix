@@ -58,7 +58,7 @@ export default function Index() {
           background="transparent"
           minSize={0.4}
           maxSize={1}
-          particleDensity={200}
+          particleDensity={50}
           className="w-full absolute"
           particleColor="#FFFFFF"
         />
