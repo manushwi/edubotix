@@ -1,8 +1,9 @@
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { MessageSquare, Languages, FileText, Sparkles } from 'lucide-react';
-import { PDFUploader } from '@/components/PDFUploader';
-import type { PDFParseResult } from '@/lib/pdf-parser';
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { MessageSquare, Languages, FileText, Sparkles } from "lucide-react";
+import { PDFUploader } from "@/components/PDFUploader";
+import type { PDFParseResult } from "@/lib/pdf-parser";
+import { SparklesCore } from "@/components/ui/sparkles";
 
 const features = [
   {
@@ -32,13 +33,16 @@ export default function Index() {
 
   const handleUploadSuccess = (result: PDFParseResult) => {
     // Store PDF data in sessionStorage for the chat page
-    sessionStorage.setItem('pdfDocument', JSON.stringify({
-      fileName: result.fileName,
-      pageCount: result.pageCount,
-      text: result.text,
-      isScanned: result.isScanned,
-    }));
-    navigate('/chat');
+    sessionStorage.setItem(
+      "pdfDocument",
+      JSON.stringify({
+        fileName: result.fileName,
+        pageCount: result.pageCount,
+        text: result.text,
+        isScanned: result.isScanned,
+      })
+    );
+    navigate("/chat");
   };
 
   return (
@@ -50,6 +54,14 @@ export default function Index() {
       </div>
 
       <div className="relative z-10">
+        <SparklesCore
+          background="transparent"
+          minSize={0.4}
+          maxSize={1}
+          particleDensity={200}
+          className="w-full absolute"
+          particleColor="#FFFFFF"
+        />
         {/* Header */}
         <header className="container mx-auto px-4 py-8">
           <motion.div
@@ -61,11 +73,10 @@ export default function Index() {
               <MessageSquare className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="text-xl font-semibold text-foreground">
-              ChatPDF
+              EduBotix
             </span>
           </motion.div>
         </header>
-
         {/* Hero Section */}
         <main className="container mx-auto px-4 py-12 md:py-20">
           <div className="max-w-4xl mx-auto text-center mb-16">
@@ -73,20 +84,22 @@ export default function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
+              className="text-4xl md:text-8xl font-bold tracking-tight mb-6"
             >
-              Chat with your{' '}
-              <span className="gradient-text">PDF Documents</span>
+              Automate Campus <br></br>{" "}
+              <span className="text-sky-500">Queries with AI.</span>
             </motion.h1>
-            
+
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
+              className="text-lg md:text-xl text-muted-foreground max-w-2xl my-0 mx-auto"
             >
-              Upload any PDF and start asking questions in English, Hindi, or Hinglish. 
-              Powered by advanced AI for accurate, context-aware answers.
+              Multilingual chatbot and document validation for colleges. <br />
+              Upload any PDF and start asking questions in English, Hindi, or
+              Hinglish. Powered by advanced AI for accurate, context-aware
+              answers.
             </motion.p>
           </div>
 
@@ -132,7 +145,7 @@ export default function Index() {
         {/* Footer */}
         <footer className="container mx-auto px-4 py-8 text-center">
           <p className="text-sm text-muted-foreground">
-            Powered by Gemini AI • Supports scanned PDFs with OCR • Max 20MB
+            EduBotix developed by Manushwi Raj Bhardwaj
           </p>
         </footer>
       </div>
