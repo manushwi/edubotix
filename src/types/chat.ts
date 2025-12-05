@@ -9,6 +9,7 @@ export interface PDFDocument {
   fileName: string;
   pageCount: number;
   text: string;
+  isScanned?: boolean;
 }
 
 export interface ChatState {

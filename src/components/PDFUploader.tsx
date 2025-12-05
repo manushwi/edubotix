@@ -15,6 +15,7 @@ export function PDFUploader({ onUploadSuccess }: PDFUploaderProps) {
   const [state, setState] = useState<UploadState>('idle');
   const [error, setError] = useState<string>('');
   const [fileName, setFileName] = useState<string>('');
+  const [progressStatus, setProgressStatus] = useState<string>('');
 
   const handleFile = useCallback(async (file: File) => {
     const validation = validatePDFFile(file);
@@ -27,9 +28,12 @@ export function PDFUploader({ onUploadSuccess }: PDFUploaderProps) {
     setState('parsing');
     setFileName(file.name);
     setError('');
+    setProgressStatus('Extracting text from PDF...');
 
     try {
-      const result = await parsePDF(file);
+      const result = await parsePDF(file, (status) => {
+        setProgressStatus(status);
+      });
       setState('success');
       setTimeout(() => {
         onUploadSuccess(result);
@@ -111,7 +115,7 @@ export function PDFUploader({ onUploadSuccess }: PDFUploaderProps) {
               </div>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <FileText className="w-4 h-4" />
-                <span>Supports English, Hindi & Hinglish PDFs</span>
+                <span>Supports scanned & digital PDFs in English/Hindi</span>
               </div>
             </motion.div>
           )}
@@ -148,7 +152,10 @@ export function PDFUploader({ onUploadSuccess }: PDFUploaderProps) {
                 <p className="text-lg font-medium text-foreground">
                   Processing PDF...
                 </p>
-                <p className="text-sm text-muted-foreground mt-1 font-mono">
+                <p className="text-sm text-primary mt-1">
+                  {progressStatus}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1 font-mono">
                   {fileName}
                 </p>
               </div>
