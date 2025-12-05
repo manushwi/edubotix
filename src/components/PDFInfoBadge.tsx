@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FileText, CheckCircle, FileStack } from 'lucide-react';
+import { FileText, CheckCircle, FileStack, ScanText } from 'lucide-react';
 import type { PDFDocument } from '@/types/chat';
 
 interface PDFInfoBadgeProps {
@@ -24,13 +24,20 @@ export function PDFInfoBadge({ document }: PDFInfoBadgeProps) {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <FileStack className="w-3 h-3" />
             <span>{document.pageCount} pages</span>
+            {document.isScanned && (
+              <>
+                <span className="text-muted-foreground/50">•</span>
+                <ScanText className="w-3 h-3" />
+                <span>OCR</span>
+              </>
+            )}
           </div>
         </div>
       </div>
       
       <div className="flex items-center gap-2 text-xs font-medium text-green-400 bg-green-500/10 px-3 py-1.5 rounded-full">
         <CheckCircle className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Uploaded Successfully</span>
+        <span className="hidden sm:inline">{document.isScanned ? 'OCR Complete' : 'Ready'}</span>
         <span className="sm:hidden">Ready</span>
       </div>
     </motion.div>

@@ -8,7 +8,7 @@ const features = [
   {
     icon: FileText,
     title: "PDF Analysis",
-    description: "Upload any PDF and get instant text extraction",
+    description: "Upload any PDF - digital or scanned with OCR support",
   },
   {
     icon: Languages,
@@ -36,6 +36,7 @@ export default function Index() {
       fileName: result.fileName,
       pageCount: result.pageCount,
       text: result.text,
+      isScanned: result.isScanned,
     }));
     navigate('/chat');
   };
@@ -131,7 +132,7 @@ export default function Index() {
         {/* Footer */}
         <footer className="container mx-auto px-4 py-8 text-center">
           <p className="text-sm text-muted-foreground">
-            Powered by Gemini AI • Supports PDF files up to 20MB
+            Powered by Gemini AI • Supports scanned PDFs with OCR • Max 20MB
           </p>
         </footer>
       </div>
